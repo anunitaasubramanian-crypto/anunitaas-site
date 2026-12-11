@@ -4307,7 +4307,7 @@ a.cta-b{text-decoration:none;display:inline-flex;align-items:center}
 .widgets #nwDesk{display:none!important}
 .dcal{position:relative;display:block;margin:2px 4px 0;-webkit-tap-highlight-color:transparent}
 @media (min-width:768px){.dcal{width:85%;margin:4px auto 0}}
-.dcal .art{position:relative;display:block;width:100%;aspect-ratio:1002/786;rotate:-1.5deg;filter:drop-shadow(0 1px 1px rgba(16,24,48,.12)) drop-shadow(0 12px 16px rgba(16,24,48,.2));transition:rotate .45s var(--spring),translate .45s var(--spring)}
+.dcal .art{position:relative;display:block;width:100%;aspect-ratio:1429/948;rotate:-1.5deg;filter:drop-shadow(0 1px 1px rgba(16,24,48,.12)) drop-shadow(0 12px 16px rgba(16,24,48,.2));transition:rotate .45s var(--spring),translate .45s var(--spring)}
 .dcal:hover .art{rotate:0deg;translate:0 -3px}
 .dc-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dc-sheet{position:absolute;left:3.8%;top:12.85%;width:35.4%;height:73.2%;z-index:2;transform-origin:100% 0;pointer-events:none;clip-path:polygon(0 1.2%,3% 0,6% 1.4%,9% .2%,12% 1.5%,15% 0,18% 1.2%,21% .3%,24% 1.6%,27% 0,30% 1.3%,33% .2%,36% 1.5%,39% 0,42% 1.2%,45% .2%,48% 1.6%,51% 0,54% 1.3%,57% .3%,60% 1.5%,63% 0,66% 1.2%,69% .2%,72% 1.6%,75% 0,78% 1.3%,81% .2%,84% 1.5%,87% 0,90% 1.2%,93% .3%,96% 1.4%,100% 0,100% 100%,0 100%);animation:dcTear 1.15s cubic-bezier(.5,0,.6,1) forwards}
@@ -5437,29 +5437,27 @@ buildDesk();
     last={W,x,cw,th}};
   window.__hangCalc=calc;calc();addEventListener('resize',calc);document.fonts&&document.fonts.ready.then(calc);setTimeout(calc,700);setTimeout(calc,1600);
   const lg=document.getElementById('login');if(lg){const mo=new MutationObserver(()=>{if(!document.getElementById('login')){mo.disconnect();calc()}});mo.observe(document.body,{childList:true,subtree:true})}})();
-/* desk calendar: today's date painted into her STD-booth calendar, in the same places and type as her original (coordinates are in the 1002 x 786 picture). It stays put; at midnight the old sheet tears away. */
+/* desk calendar: today's date painted into her STD-booth calendar (her picture with its own sign), in the places and type of the printed sample it was made from. Coordinates are in the 1429 x 948 picture; the month grid follows the card's slight tilt. It stays put; at midnight the old sheet tears away. */
 (()=>{const ic=document.getElementById('dcal');if(!ic)return;const art=ic.querySelector('.art'),cv=ic.querySelector('.dc-cv');
   const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],LONG=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const SERIF='"Times New Roman",Times,"Liberation Serif",Georgia,serif',SANS=getComputedStyle(document.documentElement).getPropertyValue('--f').trim()||'-apple-system,"Segoe UI",Helvetica,Arial,sans-serif';
-  const COLS=[74,121.5,168,216.5,263.5,310,355],INK='#1A1408',img=new Image();window.__deskReady?img.src='media/cal-std.webp':addEventListener('deskgo',()=>{img.src='media/cal-std.webp'},{once:true});
+  const AW=1429,AH=948,INK='#1A1408',TILT=-0.022,img=new Image(),SRC='media/cal-std2.webp';window.__deskReady?img.src=SRC:addEventListener('deskgo',()=>{img.src=SRC},{once:true});
+  const GX=(c,r)=>89.48+58.262*c+0.5*r+0.379*c*r,GY=(c,r)=>437.14-1.721*c+60.376*r+0.117*c*r;
   const day=()=>{const d=new Date();d.setHours(12,0,0,0);return d};let shown=null;
-  const fitText=(c,t,x,y,max)=>{const w=c.measureText(t).width;if(w<=max){c.fillText(t,x,y);return}c.save();c.translate(x,y);c.scale(max/w,1);c.fillText(t,0,0);c.restore()};
+  const fitText=(c,t,x,y,max)=>{c.save();c.translate(x,y);c.rotate(TILT);const w=c.measureText(t).width;if(w>max)c.scale(max/w,1);c.fillText(t,0,0);c.restore()};
   const draw=()=>{const w=art.offsetWidth,h=art.offsetHeight;if(!w||!h||!img.complete||!img.naturalWidth)return;const r=Math.min(3,Math.max(1,devicePixelRatio||1));
-    cv.width=Math.round(w*r);cv.height=Math.round(h*r);const c=cv.getContext('2d'),k=cv.width/1002;c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,1002,786);c.drawImage(img,0,0,1002,786);
+    cv.width=Math.round(w*r);cv.height=Math.round(h*r);const c=cv.getContext('2d'),k=cv.width/AW;c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,AW,AH);c.drawImage(img,0,0,AW,AH);
     const d=day(),y=d.getFullYear(),m=d.getMonth(),t=d.getDate(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();shown=d.toDateString();
-    c.fillStyle=INK;c.textBaseline='alphabetic';
-    c.textAlign='left';c.font=`700 78px ${SERIF}`;c.fillText(String(t).padStart(2,'0'),66,197);
-    c.fillRect(174.5,131,2,95);
-    c.textAlign='center';c.font=`700 66px ${SERIF}`;fitText(c,MON[m],294,188,114);
-    c.font=`500 23px ${SANS}`;fitText(c,DAY[d.getDay()],295,220,126);
-    c.font=`600 25px ${SANS}`;'SMTWTFS'.split('').forEach((L,i)=>c.fillText(L,COLS[i],300));
-    c.font=`400 29px ${SERIF}`;for(let k2=1;k2<=n;k2++){const cell=first+k2-1,col=cell%7,row=Math.floor(cell/7),x=COLS[col],by=350+row*42.5;
-      if(k2===t){c.save();c.fillStyle='#fff';c.shadowColor='rgba(120,70,0,.28)';c.shadowBlur=4;c.shadowOffsetY=1;c.beginPath();c.arc(x,by-9.5,20,0,Math.PI*2);c.fill();c.restore();c.font=`700 29px ${SERIF}`;c.fillText(String(k2),x,by);c.font=`400 29px ${SERIF}`}
-      else c.fillText(String(k2),x,by)}
-    c.strokeStyle=INK;c.lineWidth=2.2;c.lineCap='round';c.beginPath();c.moveTo(190,607);c.quadraticCurveTo(268,597,345,592);c.moveTo(211,626);c.quadraticCurveTo(275,619,339,617);c.moveTo(240,644);c.quadraticCurveTo(270,640,300,637);c.stroke();
+    c.fillStyle=INK;c.textBaseline='alphabetic';c.textAlign='center';
+    c.font=`700 108px ${SERIF}`;fitText(c,String(t).padStart(2,'0'),124.5,252,98);
+    c.font=`700 94px ${SERIF}`;fitText(c,MON[m],354.5,227,160);
+    c.font=`500 39px ${SANS}`;fitText(c,DAY[d.getDay()],360,272,160);
+    c.font=`400 41px ${SERIF}`;for(let k2=1;k2<=n;k2++){const cell=first+k2-1,col=cell%7,row=Math.floor(cell/7),x=GX(col,row),by=GY(col,row);
+      if(k2===t){c.save();c.fillStyle='#fff';c.shadowColor='rgba(120,70,0,.28)';c.shadowBlur=5;c.shadowOffsetY=1.5;c.beginPath();c.arc(x-2,by-13.5,27.5,0,Math.PI*2);c.fill();c.restore();c.font=`700 41px ${SERIF}`;fitText(c,String(k2),x,by,52);c.font=`400 41px ${SERIF}`}
+      else fitText(c,String(k2),x,by,52)}
     ic.setAttribute('aria-label',`Calendar: ${DAY[d.getDay()]}, ${t} ${LONG[m]}`)};
-  const turn=()=>{if(!cv.width)return draw();const sh=document.createElement('canvas'),sx=38/1002*cv.width,sy=101/786*cv.height,sw=355/1002*cv.width,shh=575/786*cv.height;
-    sh.width=Math.round(sw);sh.height=Math.round(shh);sh.getContext('2d').drawImage(cv,sx,sy,sw,shh,0,0,sh.width,sh.height);sh.className='dc-sheet';art.appendChild(sh);draw();
+  const turn=()=>{if(!cv.width)return draw();const sx=40/AW*cv.width,sy=150/AH*cv.height,sw=520/AW*cv.width,shh=620/AH*cv.height,sh=document.createElement('canvas');
+    sh.width=Math.round(sw);sh.height=Math.round(shh);sh.getContext('2d').drawImage(cv,sx,sy,sw,shh,0,0,sh.width,sh.height);sh.className='dc-sheet';sh.style.cssText=`left:${40/AW*100}%;top:${150/AH*100}%;width:${520/AW*100}%;height:${620/AH*100}%`;art.appendChild(sh);draw();
     sh.addEventListener('animationend',()=>sh.remove());setTimeout(()=>sh.remove(),1600)};
   img.onload=draw;(document.fonts?document.fonts.ready:Promise.resolve()).then(draw);draw();
   addEventListener('resize',draw);if('ResizeObserver' in window)new ResizeObserver(draw).observe(art);
