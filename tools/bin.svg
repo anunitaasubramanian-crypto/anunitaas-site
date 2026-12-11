@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="bb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCE6FB"/><stop offset=".45" stop-color="#F7F9FF"/><stop offset="1" stop-color="#C3D2F6"/></linearGradient>
+<linearGradient id="bi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FB7F2"/><stop offset="1" stop-color="#C9D9FB"/></linearGradient>
+<linearGradient id="bp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B82F5"/><stop offset="1" stop-color="#2F57E0"/></linearGradient>
+<linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EDE3CC"/></linearGradient>
+<filter id="sb" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="1.5"/></filter>
+<clipPath id="bc"><path d="M11.5 22h41l-3.6 30.5a4 4 0 0 1-4 3.5H19.1a4 4 0 0 1-4-3.5z"/></clipPath>
+</defs>
+<ellipse cx="32" cy="57.5" rx="16" ry="2.4" fill="#14204A" opacity=".24" filter="url(#sb)"/>
+<ellipse cx="32" cy="22" rx="20.5" ry="5" fill="url(#bi)"/>
+<g transform="rotate(24 40 18)"><rect x="35" y="4" width="8.5" height="24" rx="1.2" fill="url(#bp)"/><ellipse cx="39.25" cy="4" rx="4.25" ry="1.6" fill="#8DB2F8"/><ellipse cx="39.25" cy="4" rx="1.6" ry=".6" fill="#2F57E0"/><path d="M37 9v14M41.5 11v12" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/></g>
+<path d="M14.6 22l1.2-5.4 4.2-3.6 5.4.2 3.8 3.4.8 5.4z" fill="url(#cr)"/>
+<path d="M15.8 16.6l4.6 2.2 4.8-5.6M20.4 18.8l-.8 3.2M25.2 13.2l.8 4.8 3.4 1.2" fill="none" stroke="#D8C9A6" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.6 20.6v-3.4h3.6" fill="none" stroke="#8DB2F8" stroke-width=".9"/>
+<rect x="27" y="14" width="9" height="9" rx="1" fill="#F2C45A" transform="rotate(-14 31 18)"/>
+<path d="M11.5 22h41l-3.6 30.5a4 4 0 0 1-4 3.5H19.1a4 4 0 0 1-4-3.5z" fill="url(#bb)" fill-opacity=".94"/>
+<g clip-path="url(#bc)" fill="none" stroke="#A7B6EA" stroke-width="1">
+<path d="M12 30q20 5 40 0M12.6 38q19.4 5 38.8 0M13.6 46q18.4 4.6 36.8 0"/>
+<path d="M18 22l3 34M24.5 22l1.8 34M32 22v34M39.5 22l-1.8 34M46 22l-3 34" stroke-opacity=".75"/>
+</g>
+<path d="M14 25.5c4 2.4 32 2.4 36 0" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M11.5 22a20.5 5 0 0 0 41 0" fill="none" stroke="#5B82F5" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M11.5 22a20.5 5 0 0 1 41 0" fill="none" stroke="#8DB2F8" stroke-width="1.6"/>
+</svg>
