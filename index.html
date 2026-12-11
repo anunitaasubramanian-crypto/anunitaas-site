@@ -4319,6 +4319,9 @@ a.cta-b{text-decoration:none;display:inline-flex;align-items:center}
 @media (min-width:768px) and (max-width:1100px){.os .mascot.on-cal{width:50px!important}}
 @media (min-width:768px) and (max-height:860px){.os .mascot.on-cal{width:52px!important}}
 .mascot.on-cal .bub{left:-4px!important;right:auto!important;transform-origin:0 0!important}
+/* the kaapi line hangs just under the cup, joined to it by a small curved speech tail (its tip tucks under the davara) */
+.mascot.on-cal .bub{top:calc(100% + 3px)!important}
+.mascot.on-cal .bub::before{content:"";position:absolute;left:27px;top:-12px;width:26px;height:13px;background:var(--g-strong);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);clip-path:path('M9 13C9 8 7 3.5 3 0C10 6.5 17 11 26 13Z')}
 /* phone: the kaapi tumbler at the calendar's bottom-left corner, as on the desktop */
 @media (max-width:767px){.widgets{position:relative}.widgets>.mascot{display:block!important;position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:56px!important;z-index:3}}
 /* big screens (wider than a 1440 x 900 laptop): the top bar, the desk and the dock grow with the screen, up to 1.5 times (--dvk) */
